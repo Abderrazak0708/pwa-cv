@@ -1,0 +1,19 @@
+{
+  "name": "CV Builder Pro - AI Powered",
+  "short_name": "CV Builder",
+  "description": "Create professional CVs with AI assistance",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    { "src": "icons/icon-72.png", "sizes": "72x72" },
+    { "src": "icons/icon-192.png", "sizes": "192x192" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New CV", "short_name": "New", "description": "Start new CV", "url": "/?action=new" },
+    { "name": "Export PDF", "short_name": "Export", "description": "Export as PDF", "url": "/?action=export" }
+  ]
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Builder Pro - A4 Single Page</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- WELCOME -->
+  <div id="welcome" class="welcome-screen">
+    <div class="welcome-box">
+      <h1><i class="fas fa-file-alt"></i> CV Builder Pro</h1>
+      <p class="subtitle">Professional A4 Single Page CV</p>
+      
+      <div class="template-select">
+        <div class="tpl-card" onclick="startWith('corporate')">
+          <div class="preview corp"></div>
+          <h3>Corporate</h3>
+          <p>Classic professional</p>
+        </div>
+        <div class="tpl-card" onclick="startWith('modern')">
+          <div class="preview mod"></div>
+          <h3>Modern</h3>
+          <p>Clean sidebar</p>
+        </div>
+        <div class="tpl-card" onclick="startWith('minimal')">
+          <div class="preview min"></div>
+          <h3>Minimal</h3>
+          <p>Simple & elegant</p>
+        </div>
+        <div class="tpl-card" onclick="startWith('creative')">
+          <div class="preview cre"></div>
+          <h3>Creative</h3>
+          <p>Bold colors</p>
+        </div>
+      </div>
+      
+      <label class="demo-check">
+        <input type="checkbox" id="useDemo" checked>
+        <span>Start with example data (recommended)</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app-container" style="display:none">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="brand-sm">
+        <i class="fas fa-pen"></i>
+        <span>CV Builder</span>
+      </div>
+      
+      <div class="page-status" id="pageStatus">
+        <i class="fas fa-check-circle"></i> Fits 1 Page
+      </div>
+      
+      <div class="actions">
+        <button onclick="resetAll()" class="btn-text"><i class="fas fa-redo"></i> New</button>
+        <button onclick="window.print()" class="btn-primary"><i class="fas fa-print"></i> Print PDF</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- EDITOR SIDEBAR -->
+      <aside class="editor-panel">
+        <div class="panel-header">Edit Content</div>
+        
+        <!-- TEMPLATE SWITCHER (FIN GHADI NHATTO) -->
+        <div class="form-section">
+          <h4><i class="fas fa-palette"></i> Template Design</h4>
+          <div class="template-changer">
+            <button class="tpl-btn active" onclick="switchTemplate('corporate')" data-tpl="corporate">
+              <div class="tpl-icon corp"></div>
+              <span>Corporate</span>
+            </button>
+            <button class="tpl-btn" onclick="switchTemplate('modern')" data-tpl="modern">
+              <div class="tpl-icon mod"></div>
+              <span>Modern</span>
+            </button>
+            <button class="tpl-btn" onclick="switchTemplate('minimal')" data-tpl="minimal">
+              <div class="tpl-icon min"></div>
+              <span>Minimal</span>
+            </button>
+            <button class="tpl-btn" onclick="switchTemplate('creative')" data-tpl="creative">
+              <div class="tpl-icon cre"></div>
+              <span>Creative</span>
+            </button>
+          </div>
+          <p class="hint"><i class="fas fa-info-circle"></i> Change style without losing data</p>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="form-section">
+          <h4><i class="fas fa-user"></i> Personal Info</h4>
+          <input type="text" id="f-name" placeholder="Full Name" oninput="updateCV()">
+          <input type="text" id="f-title" placeholder="Job Title" oninput="updateCV()">
+          <input type="text" id="f-email" placeholder="Email" oninput="updateCV()">
+          <input type="text" id="f-phone" placeholder="Phone" oninput="updateCV()">
+          <input type="text" id="f-location" placeholder="Location" oninput="updateCV()">
+          <div class="rich-edit" id="f-summary" contenteditable="true" oninput="updateCV()" placeholder="Professional summary..."></div>
+        </div>
+
+        <!-- Color -->
+        <div class="form-section">
+          <h4><i class="fas fa-fill-drip"></i> Color Theme</h4>
+          <div class="color-picker">
+            <button class="c-btn" style="background:#1e3a8a" onclick="setColor('#1e3a8a')"></button>
+            <button class="c-btn" style="background:#059669" onclick="setColor('#059669')"></button>
+            <button class="c-btn" style="background:#dc2626" onclick="setColor('#dc2626')"></button>
+            <button class="c-btn" style="background:#7c3aed" onclick="setColor('#7c3aed')"></button>
+            <input type="color" id="colorPick" onchange="setColor(this.value)" value="#1e3a8a">
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-section">
+          <div class="sec-header">
+            <h4><i class="fas fa-briefcase"></i> Experience</h4>
+            <button onclick="addExp()" class="btn-add"><i class="fas fa-plus"></i></button>
+          </div>
+          <div id="exp-list" class="item-list"></div>
+        </div>
+
+        <!-- Education -->
+        <div class="form-section">
+          <div class="sec-header">
+            <h4><i class="fas fa-graduation-cap"></i> Education</h4>
+            <button onclick="addEdu()" class="btn-add"><i class="fas fa-plus"></i></button>
+          </div>
+          <div id="edu-list" class="item-list"></div>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-section">
+          <div class="sec-header">
+            <h4><i class="fas fa-star"></i> Skills</h4>
+          </div>
+          <div class="skill-input">
+            <input type="text" id="f-skill" placeholder="Add skill..." onkeypress="if(event.key==='Enter')addSkill()">
+            <button onclick="addSkill()">Add</button>
+          </div>
+          <div id="skills-box" class="skills-list"></div>
+        </div>
+      </aside>
+
+      <!-- PREVIEW -->
+      <main class="preview-area">
+        <div class="a4-wrapper">
+          <div id="cv-content" class="cv-a4">
+            <!-- CV injected here -->
+          </div>
+        </div>
+        <div class="print-tip">
+          <i class="fas fa-info-circle"></i> 
+          Ctrl+P → Save as PDF → A4 format
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h3 id="mod-title">Edit</h3>
+      <input type="hidden" id="mod-id">
+      <input type="text" id="mod-role" placeholder="Job Title / Degree">
+      <input type="text" id="mod-org" placeholder="Company / School">
+      <div class="dates">
+        <input type="month" id="mod-start">
+        <input type="month" id="mod-end">
+        <label><input type="checkbox" id="mod-now"> Present</label>
+      </div>
+      <div class="rich-toolbar">
+        <button onclick="fmt('bold')"><b>B</b></button>
+        <button onclick="fmt('italic')"><i>I</i></button>
+        <button onclick="fmt('insertUnorderedList')"><i class="fas fa-list"></i></button>
+      </div>
+      <div id="mod-desc" contenteditable="true" class="rich-box"></div>
+      <div class="modal-btns">
+        <button onclick="closeModal()" class="btn-sec">Cancel</button>
+        <button onclick="saveItem()" class="btn-prim">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
